@@ -48,3 +48,8 @@ export const unenrollFromCourse = async (userId: string, courseId: string) => {
   );
   return data;
 };
+
+export const findUsersForCourse = async (courseId: string) => {
+  const { data } = await axios.get(`${COURSES_API}/${courseId}/users`);
+  return data;
+};

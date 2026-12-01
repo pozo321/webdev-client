@@ -7,7 +7,9 @@ import { useAccountContext } from "./AccountContext";
 export default function AccountNavigation() {
   const { currentUser } = useAccountContext();
   const links = currentUser
-    ? (["profile"] as const)
+    ? currentUser.role === "ADMIN"
+      ? (["profile", "users"] as const)
+      : (["profile"] as const)
     : (["signin", "signup"] as const);
   const pathname = usePathname() ?? "";
   return (
@@ -27,7 +29,9 @@ export default function AccountNavigation() {
             ? "Signin"
             : link === "signup"
               ? "Signup"
-              : "Profile"}
+              : link === "users"
+                ? "Users"
+                : "Profile"}
         </Link>
       ))}
     </div>
